@@ -1,0 +1,72 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "articles"
+    label: "Artikel"
+    folder: "content/articles"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Judul", name: "title", widget: "string"}
+      - {label: "Slug", name: "slug", widget: "string"}
+      - {label: "Tanggal Publish", name: "date", widget: "datetime"}
+      - {label: "Penulis", name: "author", widget: "string"}
+      - {label: "Kategori", name: "category", widget: "select", options: ["Tutorial", "Teknologi", "Berita", "Edukasi"]}
+      - {label: "Tags", name: "tags", widget: "list"}
+      - {label: "Gambar Utama", name: "image", widget: "image"}
+      - {label: "Excerpt", name: "excerpt", widget: "text"}
+      - {label: "Artikel Unggulan", name: "featured", widget: "boolean", default: false}
+      - {label: "Konten", name: "body", widget: "markdown"}
+
+  - name: "pages"
+    label: "Halaman"
+    files:
+      - label: "Beranda"
+        name: "home"
+        file: "content/pages/home.md"
+        fields:
+          - {label: "Judul", name: "title", widget: "string"}
+          - {label: "Hero Title", name: "hero_title", widget: "string"}
+          - {label: "Hero Subtitle", name: "hero_subtitle", widget: "text"}
+          - {label: "Hero Image", name: "hero_image", widget: "image"}
+          - {label: "Konten", name: "body", widget: "markdown"}
+      
+      - label: "Tentang"
+        name: "about"
+        file: "content/pages/about.md"
+        fields:
+          - {label: "Judul", name: "title", widget: "string"}
+          - {label: "Visi", name: "vision", widget: "text"}
+          - {label: "Misi", name: "mission", widget: "list"}
+          - {label: "Konten", name: "body", widget: "markdown"}
+
+  - name: "gallery"
+    label: "Galeri"
+    folder: "content/gallery"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Judul", name: "title", widget: "string"}
+      - {label: "Kategori", name: "category", widget: "select", options: ["Fasilitas", "Kegiatan", "Proyek", "Prestasi"]}
+      - {label: "Gambar", name: "image", widget: "image"}
+      - {label: "Deskripsi", name: "description", widget: "text"}
+      - {label: "Tanggal", name: "date", widget: "datetime"}
+
+  - name: "settings"
+    label: "Pengaturan"
+    files:
+      - label: "Pengaturan Umum"
+        name: "general"
+        file: "content/settings/general.md"
+        fields:
+          - {label: "Nama Website", name: "site_name", widget: "string"}
+          - {label: "Deskripsi", name: "site_description", widget: "text"}
+          - {label: "Email Kontak", name: "contact_email", widget: "string"}
+          - {label: "Nomor WhatsApp", name: "whatsapp_number", widget: "string"}
+          - {label: "Alamat", name: "address", widget: "text"}
+          - {label: "Status Pendaftaran", name: "registration_open", widget: "boolean", default: true}
